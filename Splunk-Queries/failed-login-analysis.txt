@@ -20,7 +20,4 @@ index=main
 | stats earliest(_time) as first_login latest(_time) as last_login count by user, src_ip
 | convert ctime(first_login) ctime(last_login)
 
-index=main
-| search event_type="4625_failed" user="Administrator"
-| stats count by src_ip
-| sort - count
+
