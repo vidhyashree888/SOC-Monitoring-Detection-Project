@@ -2,3 +2,9 @@ index=main
 | search event_type="4625_failed" user="Administrator"
 | stats count by src_ip
 | sort - count
+
+index=main
+| search event_type="4625_failed" user="Administrator"
+| bin _time span=1h
+| stats count by _time, src_ip
+| sort _time
