@@ -1,1 +1,4 @@
-
+index=main
+| search event_type="4625_failed" user="Administrator"
+| stats count by src_ip
+| sort - count
