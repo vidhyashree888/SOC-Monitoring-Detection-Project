@@ -8,3 +8,19 @@ index=main
 | bin _time span=1h
 | stats count by _time, src_ip
 | sort _time
+
+index=main
+| search "4624"
+| stats count by user, src_ip
+| sort - count
+
+index=main
+| search "4624"
+| search src_ip="10.10.30.3" OR src_ip="10.10.20.21"
+| stats earliest(_time) as first_login latest(_time) as last_login count by user, src_ip
+| convert ctime(first_login) ctime(last_login)
+
+index=main
+| search event_type="4625_failed" user="Administrator"
+| stats count by src_ip
+| sort - count
