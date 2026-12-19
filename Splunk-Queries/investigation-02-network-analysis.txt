@@ -1,1 +1,156 @@
+# Investigation 02 – Suspicious Network Activity
 
+Dataset: soc_events.csv  
+Splunk Index: main  
+Hostname: FIN-LT-014  
+Username: anita.s
+
+---
+
+## 1. Network Connection Overview
+
+index=main
+| search event_type="network_connection"
+| stats count by dst_ip dst_port
+| sort -count
+
+Purpose: Identifies network destinations and destination ports.
+
+---
+
+## 2. Source IP Analysis
+
+index=main
+| search event_type="network_connection"
+| rex field=_raw "sysmon,(?<src_ip>[^,]+)"
+| stats count by src_ip
+| sort -count
+
+Purpose: Extracts the source IP from raw Sysmon events and counts connections.
+
+---
+
+## 3. Source and Destination IP Analysis
+
+index=main
+| search event_type="network_connection"
+| rex field=_raw "sysmon,(?<src_ip>[^,]+)"
+| stats count by src_ip dst_ip
+| sort -count
+
+Purpose: Identifies communication patterns between source and destination IPs.
+
+---
+
+## 4. Suspicious Destination IP Investigation
+
+index=main
+| search event_type="network_connection" dst_ip="203.0.113.77"
+| table _time extracted_host user dst_ip dst_port image _raw
+
+Purpose: Investigates connections to the documentation-reserved IP address.
+
+---
+
+## 5. PowerShell Network Activity
+
+index=main
+| search event_type="network_connection" image="powershell.exe"
+| stats count by extracted_host user dst_ip dst_port
+| sort -count
+
+Purpose: Identifies network connections initiated by PowerShell.
+
+---
+
+## 6. Host and User Activity Analysis
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| stats count by event_type
+| sort -count
+
+Purpose: Summarises different event types associated with the investigated endpoint and user.
+
+---
+
+## 7. Process Creation Investigation
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| search event_type="process_create"
+| table _time user extracted_host _raw
+| sort _time
+
+Purpose: Examines process execution and parent-child process relationships.
+
+---
+
+## 8. Security Alert Investigation
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| search event_type="alert"
+| table _time _raw
+| sort _time
+
+Purpose: Reviews Suricata security alerts associated with the endpoint.
+
+---
+
+## 9. HTTPS Request Investigation
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| search event_type="https_request"
+| table _time _raw
+| sort _time
+
+Purpose: Examines HTTPS requests and recorded network transfer information.
+
+---
+
+## 10. File Creation Investigation
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| search event_type="file_create"
+| table _time _raw
+| sort _time
+
+Purpose: Identifies files created during the suspicious activity.
+
+---
+
+## 11. Scheduled Task Investigation
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| search event_type="scheduled_task_created"
+| table _time _raw
+| sort _time
+
+Purpose: Investigates scheduled tasks that may indicate persistence.
+
+---
+
+## 12. Registry Modification Investigation
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| search event_type="registry_set"
+| table _time _raw
+| sort _time
+
+Purpose: Identifies registry changes that may indicate persistence.
+
+---
+
+## 13. Investigation Timeline
+
+index=main
+| search extracted_host="FIN-LT-014" user="anita.s"
+| sort _time
+| table _time event_type _raw
+
+Purpose: Reviews recorded events in chronological order using Splunk's event timestamp.
