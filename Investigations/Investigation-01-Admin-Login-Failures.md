@@ -125,14 +125,14 @@ However, the available evidence does not independently confirm a brute-force att
 
 8. Recommended Investigation Steps
 
-1. Identify the hostnames associated with both source IP addresses.
-2. Examine the detailed failed login event records.
-3. Verify the reported authentication failure reason.
-4. Check whether any successful Administrator login occurred.
-5. Correlate failed and successful login timestamps.
-6. Determine whether the source IP addresses belong to authorised systems.
-7. Investigate the activity of the associated user accounts.
-8. Review additional authentication events for unusual patterns.
+- Identify the hostnames associated with both source IP addresses.
+-  Examine the detailed failed login event records.
+- Verify the reported authentication failure reason.
+- Check whether any successful Administrator login occurred.
+- Correlate failed and successful login timestamps.
+- Determine whether the source IP addresses belong to authorised systems.
+- Investigate the activity of the associated user accounts.
+- Review additional authentication events for unusual patterns.
 
 9. Conclusion
 
