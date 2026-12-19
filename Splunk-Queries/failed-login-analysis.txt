@@ -1,7 +1,23 @@
+Investigation 01 – Administrator Login Failure Analysis
+
+Dataset: soc_events.csv  
+Splunk Index: main  
+Target Account: Administrator
+
+---
+
+1. Failed Login Analysis by Source IP
+
 index=main
 | search event_type="4625_failed" user="Administrator"
 | stats count by src_ip
 | sort - count
+
+Purpose: Identifies source IP addresses responsible for failed Administrator login attempts and counts the failures.
+
+---
+
+2. Hourly Failed Login Analysis
 
 index=main
 | search event_type="4625_failed" user="Administrator"
@@ -9,15 +25,63 @@ index=main
 | stats count by _time, src_ip
 | sort _time
 
+Purpose: Analyses failed login activity over time to identify periods of repeated authentication failures.
+
+---
+
+3. Successful Login Analysis
+
 index=main
 | search "4624"
 | stats count by user, src_ip
 | sort - count
+
+Purpose: Identifies successful login activity by user account and source IP address.
+
+---
+
+4. Successful Login Timeline
 
 index=main
 | search "4624"
 | search src_ip="10.10.30.3" OR src_ip="10.10.20.21"
 | stats earliest(_time) as first_login latest(_time) as last_login count by user, src_ip
 | convert ctime(first_login) ctime(last_login)
+
+Purpose: Examines the first and last successful login times and total login counts for selected source IP addresses.
+
+---
+
+5. Failed Login Event Details
+
+index=main
+| search event_type="4625_failed" user="Administrator"
+| table _time user src_ip event_type _raw
+| sort _time
+
+Purpose: Reviews individual failed login records and their raw event details for further investigation.
+
+---
+
+6. Failed Login Summary
+
+index=main
+| search event_type="4625_failed" user="Administrator"
+| stats count as total_failed_attempts dc(src_ip) as unique_source_ips by user
+
+Purpose: Summarises the total failed login attempts and number of unique source IP addresses targeting the Administrator account.
+
+---
+
+Investigation Notes
+
+- Two source IP addresses were identified during the failed login analysis:
+  - 10.10.20.21 – 12 failed login events.
+  - 10.10.30.3 – 18 failed login events.
+- Total recorded failed login events: 30.
+- Successful logins were also observed from both source IP addresses.
+- Further investigation is required to determine whether the failed attempts and successful logins are related.
+
+Assessment: Repeated failed Administrator login attempts warrant further investigation. The available evidence alone does not confirm a brute-force attack or account compromise.
 
 
