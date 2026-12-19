@@ -1,4 +1,4 @@
-# Investigation 02 – Suspicious Network Activity
+Investigation 02 – Suspicious Network Activity
 
 Dataset: soc_events.csv  
 Splunk Index: main  
@@ -7,7 +7,7 @@ Username: anita.s
 
 ---
 
-## 1. Network Connection Overview
+1. Network Connection Overview
 
 index=main
 | search event_type="network_connection"
@@ -18,7 +18,7 @@ Purpose: Identifies network destinations and destination ports.
 
 ---
 
-## 2. Source IP Analysis
+2. Source IP Analysis
 
 index=main
 | search event_type="network_connection"
@@ -30,7 +30,7 @@ Purpose: Extracts the source IP from raw Sysmon events and counts connections.
 
 ---
 
-## 3. Source and Destination IP Analysis
+3. Source and Destination IP Analysis
 
 index=main
 | search event_type="network_connection"
@@ -42,7 +42,7 @@ Purpose: Identifies communication patterns between source and destination IPs.
 
 ---
 
-## 4. Suspicious Destination IP Investigation
+4. Suspicious Destination IP Investigation
 
 index=main
 | search event_type="network_connection" dst_ip="203.0.113.77"
@@ -52,7 +52,7 @@ Purpose: Investigates connections to the documentation-reserved IP address.
 
 ---
 
-## 5. PowerShell Network Activity
+5. PowerShell Network Activity
 
 index=main
 | search event_type="network_connection" image="powershell.exe"
@@ -63,7 +63,7 @@ Purpose: Identifies network connections initiated by PowerShell.
 
 ---
 
-## 6. Host and User Activity Analysis
+6. Host and User Activity Analysis
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -74,7 +74,7 @@ Purpose: Summarises different event types associated with the investigated endpo
 
 ---
 
-## 7. Process Creation Investigation
+7. Process Creation Investigation
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -86,7 +86,7 @@ Purpose: Examines process execution and parent-child process relationships.
 
 ---
 
-## 8. Security Alert Investigation
+8. Security Alert Investigation
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -98,7 +98,7 @@ Purpose: Reviews Suricata security alerts associated with the endpoint.
 
 ---
 
-## 9. HTTPS Request Investigation
+9. HTTPS Request Investigation
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -110,7 +110,7 @@ Purpose: Examines HTTPS requests and recorded network transfer information.
 
 ---
 
-## 10. File Creation Investigation
+10. File Creation Investigation
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -122,7 +122,7 @@ Purpose: Identifies files created during the suspicious activity.
 
 ---
 
-## 11. Scheduled Task Investigation
+11. Scheduled Task Investigation
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -134,7 +134,7 @@ Purpose: Investigates scheduled tasks that may indicate persistence.
 
 ---
 
-## 12. Registry Modification Investigation
+12. Registry Modification Investigation
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
@@ -146,7 +146,7 @@ Purpose: Identifies registry changes that may indicate persistence.
 
 ---
 
-## 13. Investigation Timeline
+13. Investigation Timeline
 
 index=main
 | search extracted_host="FIN-LT-014" user="anita.s"
